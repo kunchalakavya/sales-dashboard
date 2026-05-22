@@ -1,0 +1,48 @@
+Date,Product,Category,Region,Units,UnitPrice,Revenue,SalesRep
+2026-01-03,Laptop Pro X,Electronics,North,12,85000,1020000,Arun Kumar
+2026-01-05,Wireless Headset,Electronics,South,34,4500,153000,Priya Sharma
+2026-01-07,Office Chair,Furniture,East,8,12000,96000,Ravi Reddy
+2026-01-10,Smartphone Z12,Electronics,West,25,55000,1375000,Sneha Patel
+2026-01-12,Standing Desk,Furniture,North,5,28000,140000,Arun Kumar
+2026-01-15,Tablet Air,Electronics,South,18,32000,576000,Priya Sharma
+2026-01-18,Mechanical Keyboard,Electronics,East,42,3500,147000,Ravi Reddy
+2026-01-20,Monitor 4K,Electronics,West,15,22000,330000,Sneha Patel
+2026-01-22,Ergonomic Mouse,Electronics,North,60,1800,108000,Arun Kumar
+2026-01-25,Bookshelf Pro,Furniture,South,10,8500,85000,Priya Sharma
+2026-01-28,Webcam HD,Electronics,East,28,3200,89600,Ravi Reddy
+2026-01-30,Smart Watch,Electronics,West,20,18000,360000,Sneha Patel
+2026-02-02,Laptop Pro X,Electronics,South,10,85000,850000,Priya Sharma
+2026-02-05,Wireless Headset,Electronics,North,45,4500,202500,Arun Kumar
+2026-02-08,Office Chair,Furniture,West,12,12000,144000,Sneha Patel
+2026-02-10,Smartphone Z12,Electronics,East,30,55000,1650000,Ravi Reddy
+2026-02-13,Standing Desk,Furniture,South,8,28000,224000,Priya Sharma
+2026-02-16,Tablet Air,Electronics,North,22,32000,704000,Arun Kumar
+2026-02-18,Mechanical Keyboard,Electronics,West,55,3500,192500,Sneha Patel
+2026-02-20,Monitor 4K,Electronics,East,18,22000,396000,Ravi Reddy
+2026-02-23,Ergonomic Mouse,Electronics,South,75,1800,135000,Priya Sharma
+2026-02-25,Bookshelf Pro,Furniture,North,14,8500,119000,Arun Kumar
+2026-02-27,Webcam HD,Electronics,West,32,3200,102400,Sneha Patel
+2026-03-02,Smart Watch,Electronics,East,28,18000,504000,Ravi Reddy
+2026-03-05,Laptop Pro X,Electronics,West,14,85000,1190000,Sneha Patel
+2026-03-08,Wireless Headset,Electronics,East,50,4500,225000,Ravi Reddy
+2026-03-10,Office Chair,Furniture,North,15,12000,180000,Arun Kumar
+2026-03-13,Smartphone Z12,Electronics,South,35,55000,1925000,Priya Sharma
+2026-03-16,Standing Desk,Furniture,West,10,28000,280000,Sneha Patel
+2026-03-18,Tablet Air,Electronics,East,25,32000,800000,Ravi Reddy
+2026-03-20,Mechanical Keyboard,Electronics,North,65,3500,227500,Arun Kumar
+2026-03-23,Monitor 4K,Electronics,South,22,22000,484000,Priya Sharma
+2026-03-25,Ergonomic Mouse,Electronics,West,80,1800,144000,Sneha Patel
+2026-03-28,Bookshelf Pro,Furniture,East,16,8500,136000,Ravi Reddy
+2026-03-30,Webcam HD,Electronics,North,40,3200,128000,Arun Kumar
+2026-04-02,Smart Watch,Electronics,South,32,18000,576000,Priya Sharma
+2026-04-05,Laptop Pro X,Electronics,East,16,85000,1360000,Ravi Reddy
+2026-04-08,Wireless Headset,Electronics,West,58,4500,261000,Sneha Patel
+2026-04-10,Office Chair,Furniture,South,18,12000,216000,Priya Sharma
+2026-04-13,Smartphone Z12,Electronics,North,40,55000,2200000,Arun Kumar
+2026-04-16,Standing Desk,Furniture,East,12,28000,336000,Ravi Reddy
+2026-04-18,Tablet Air,Electronics,West,30,32000,960000,Sneha Patel
+2026-04-20,Mechanical Keyboard,Electronics,South,70,3500,245000,Priya Sharma
+2026-04-23,Monitor 4K,Electronics,North,25,22000,550000,Arun Kumar
+2026-04-25,Ergonomic Mouse,Electronics,East,90,1800,162000,Ravi Reddy
+2026-04-28,Bookshelf Pro,Furniture,West,20,8500,170000,Sneha Patel
+2026-04-30,Webcam HD,Electronics,South,45,3200,144000,Priya Sharma
