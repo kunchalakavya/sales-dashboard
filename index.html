@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales & Revenue Analysis Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">SALES<span>.</span>IO</div>
+  <div style="font-size:0.72rem;color:var(--muted);">Revenue Analysis Dashboard &nbsp;•&nbsp; FY 2026</div>
+  <div class="header-actions">
+    <button class="btn btn-outline btn-sm" id="btn-export">⬇ Export CSV</button>
+  </div>
+</header>
+
+<div id="upload-zone">
+  <input type="file" id="file-input" accept=".csv,.xlsx,.xls"/>
+  <div class="upload-icon">📂</div>
+  <h3>Drop your file here or click to browse</h3>
+  <p>Supports CSV and Excel (.xlsx / .xls) &nbsp;•&nbsp; Sample data loaded by default</p>
+</div>
+
+<div id="filters-bar">
+  <div class="filter-group">
+    <label>Region</label>
+    <select id="filter-region"><option value="">All Regions</option></select>
+  </div>
+  <div class="filter-group">
+    <label>Category</label>
+    <select id="filter-category"><option value="">All Categories</option></select>
+  </div>
+  <div class="filter-group">
+    <label>Sales Rep</label>
+    <select id="filter-rep"><option value="">All Reps</option></select>
+  </div>
+  <div class="filter-group">
+    <label>Date From</label>
+    <input type="date" id="filter-date-from"/>
+  </div>
+  <div class="filter-group">
+    <label>Date To</label>
+    <input type="date" id="filter-date-to"/>
+  </div>
+  <button class="btn btn-outline btn-sm" id="btn-reset" style="margin-top:18px;">↺ Reset</button>
+</div>
+
+<div id="kpi-grid">
+  <div class="kpi-card" style="--kpi-color:var(--accent)">
+    <div class="kpi-label">Total Revenue</div>
+    <div class="kpi-value" id="kpi-revenue">—</div>
+    <div class="kpi-sub">All filtered transactions</div>
+    <span class="kpi-badge badge-up">↑ Live</span>
+  </div>
+  <div class="kpi-card" style="--kpi-color:var(--accent2)">
+    <div class="kpi-label">Units Sold</div>
+    <div class="kpi-value" id="kpi-units">—</div>
+    <div class="kpi-sub">Total quantity</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:var(--accent4)">
+    <div class="kpi-label">Avg Order Value</div>
+    <div class="kpi-value" id="kpi-aov">—</div>
+    <div class="kpi-sub">Revenue per record</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:var(--accent3)">
+    <div class="kpi-label">Top Product</div>
+    <div class="kpi-value" id="kpi-product" style="font-size:1.1rem;padding-top:8px">—</div>
+    <div class="kpi-sub">By revenue</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#38bdf8">
+    <div class="kpi-label">Total Records</div>
+    <div class="kpi-value" id="kpi-records">—</div>
+    <div class="kpi-sub">Filtered rows</div>
+  </div>
+  <div class="kpi-card" style="--kpi-color:#f97316">
+    <div class="kpi-label">Products</div>
+    <div class="kpi-value" id="kpi-products">—</div>
+    <div class="kpi-sub">Unique SKUs</div>
+  </div>
+</div>
+
+<div id="charts-grid">
+  <div class="chart-card col-8">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Revenue Trend</div>
+        <div class="chart-sub">Monthly revenue over selected period</div>
+      </div>
+    </div>
+    <canvas id="revenueChart" height="100"></canvas>
+  </div>
+  <div class="chart-card col-4">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">By Category</div>
+        <div class="chart-sub">Revenue share</div>
+      </div>
+    </div>
+    <canvas id="categoryChart" height="160"></canvas>
+  </div>
+  <div class="chart-card col-6">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Top Products</div>
+        <div class="chart-sub">By revenue (top 8)</div>
+      </div>
+    </div>
+    <canvas id="productsChart" height="200"></canvas>
+  </div>
+  <div class="chart-card col-3">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">By Region</div>
+        <div class="chart-sub">Revenue distribution</div>
+      </div>
+    </div>
+    <canvas id="regionChart" height="240"></canvas>
+  </div>
+  <div class="chart-card col-3">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Sales Rep Performance</div>
+        <div class="chart-sub">Revenue by rep</div>
+      </div>
+    </div>
+    <canvas id="repChart" height="240"></canvas>
+  </div>
+  <div class="chart-card col-12">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">Monthly Summary</div>
+        <div class="chart-sub">Revenue, units and orders by month</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Revenue</th>
+            <th>Units Sold</th>
+            <th>Orders</th>
+            <th>Avg Order Value</th>
+          </tr>
+        </thead>
+        <tbody id="monthly-tbody">
+          <tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="table-section">
+  <div class="table-header">
+    <div>
+      <div class="table-title">Transaction Data</div>
+      <div id="table-info" style="font-size:0.72rem;color:var(--muted);margin-top:3px"></div>
+    </div>
+    <div class="search-box">
+      <span style="color:var(--muted)">🔍</span>
+      <input id="table-search" type="text" placeholder="Search records…"/>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-col="Date"      data-label="Date">Date ↑</th>
+          <th data-col="Product"   data-label="Product">Product</th>
+          <th data-col="Category"  data-label="Category">Category</th>
+          <th data-col="Region"    data-label="Region">Region</th>
+          <th data-col="Units"     data-label="Units">Units</th>
+          <th data-col="UnitPrice" data-label="Unit Price">Unit Price</th>
+          <th data-col="Revenue"   data-label="Revenue">Revenue</th>
+          <th data-col="SalesRep"  data-label="Sales Rep">Sales Rep</th>
+        </tr>
+      </thead>
+      <tbody id="data-tbody">
+        <tr><td colspan="8"><div class="loader"></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="pagination"></div>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
